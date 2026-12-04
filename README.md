@@ -1,3 +1,31 @@
+# Auditing multi-agent decisions in market review
+
+[中文案例](docs/portfolio/README.zh-CN.md) · [Upstream analysis system](https://github.com/ZhuLinsen/daily_stock_analysis)
+
+## Engineering case study
+
+When several models review the same proposal, a final decision alone hides both disagreement and the rule that settled the case. This portfolio documents a **separate downstream workflow** that consumes analysis reports and presents model votes, deterministic checks and the recorded disposition in a static review dashboard. The codebase below is a fork of ZhuLinsen's analysis system. The downstream implementation was inspected locally; the public artifact here is a dashboard excerpt.
+
+![Three synthetic review cases shown in the downstream dashboard](docs/portfolio/review-demo.png)
+
+*Figure 1. An excerpt rendered from the downstream dashboard template using three synthetic cases. The two panels summarize votes from two groups of model seats. The bottom row counts one signed case, one held for observation and one veto. All counts illustrate the interface.*
+
+### Method
+
+| Stage | Evidence retained | Review question |
+| --- | --- | --- |
+| Model review | Individual votes and an aggregate score | Did the models agree, and which votes contributed? |
+| Rule checks | Rule identifiers, outcomes and veto reasons | Which constraint affected the proposal? |
+| Final record | Disposition and linked review details in JSON, rendered as static HTML | Can a reviewer trace the decision without running inference again? |
+
+**Case A · Votes and outcomes have different denominators.** The figure shows 12 votes from one group and 9 from the other across three cases. Counting votes describes model behavior. Counting final dispositions describes what happened to the proposals.
+
+**Case B · Replaying a veto.** The local renderer reads the archived decision, retrieves the failed rule and displays it alongside the vote score. A reviewer can therefore distinguish disagreement among models from a proposal blocked by a deterministic check. Replaying a saved record requires no new model call.
+
+**Evidence boundary.** These examples document decision traceability. The synthetic display provides no estimate of trading returns, predictive accuracy or production cost savings. The original upstream documentation follows.
+
+---
+
 <div align="center">
 
 # 📈 股票智能分析系统
