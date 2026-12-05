@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Case 01 · Decision replay</title>
+<style>*{box-sizing:border-box}body{max-width:740px;margin:5vh auto;padding:22px;font:17px/1.55 system-ui,sans-serif;color:#172c38;background:#faf8f1}h1{font:clamp(2rem,6vw,3.5rem)/1.05 Georgia,serif}section{border-top:1px solid #aaa;padding:16px 0}input{width:min(100%,380px);display:block;margin:15px 0}output{font-weight:bold}strong{color:#08745d}strong[data-veto=true]{color:#ae3439}pre{overflow:auto;background:#182e38;color:#fff;padding:16px;font-size:14px}summary{cursor:pointer}</style>
+<main><h1>When the majority gets vetoed</h1><p>CASE-01 · Synthetic proposal / 虚构提案</p>
+<section><b>Model votes · 模型意见</b><p>A +1　 B +1　 C +1　 D 0<br>Three support, one neutral. Fixed score: 0.75.</p></section>
+<section><label for="weight"><b>Position weight · 单一持仓占比</b></label><input id="weight" type="range" min="0" max="100" step="1" value="__INITIAL__"><output for="weight" id="value"></output><p>Move from 30% to 31% to cross the limit. / 从 30% 调到 31%，查看变化。</p></section>
+<section aria-live="polite"><b>Decision · 裁决</b><h2><strong id="decision"></strong></h2><p id="reason"></p></section>
+<details><summary>Inspect JSON · 展开本次规则与投票记录</summary><pre id="record"></pre></details></main>
+<script>
+const records = __RECORDS__;
+const weight = document.getElementById("weight");
+function render() {
+  const record = records[Number(weight.value)];
+  document.getElementById("value").textContent = weight.value + "%";
+  const decision = document.getElementById("decision");
+  decision.textContent = record.decision;
+  decision.dataset.veto = String(record.rule.triggered);
+  document.getElementById("reason").textContent = record.rule.triggered
+    ? "concentration_limit: weight > 30%. The rule vetoes the proposal. / 触发持仓上限。"
+    : "Weight ≤ 30%. The fixed BUY vote clears this one-rule review. / 本示例规则放行。";
+  document.getElementById("record").textContent = JSON.stringify(record, null, 2);
+}
+weight.addEventListener("input", render);
+render();
+</script></html>

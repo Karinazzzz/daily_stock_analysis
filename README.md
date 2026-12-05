@@ -10,6 +10,10 @@ When several models review the same proposal, a final decision alone hides both 
 
 *Figure 1. An excerpt rendered from the downstream dashboard template using three synthetic cases. The two panels summarize votes from two groups of model seats. The bottom row counts one signed case, one held for observation and one veto. All counts illustrate the interface.*
 
+### Run a decision replay offline
+
+From the repository root run `python3 docs/portfolio/demo/replay.py`, then open the printed file URL. Move the weight from 30% to 31% and expand the JSON. The same proposal and votes change from SIGN to VETO. The demo extracts the downstream strict concentration limit and veto precedence, with four synthetic seats and a fixed BUY score. All decisions in the HTML are evaluated in Python. No credentials or packages are required.
+
 ### Method
 
 | Stage | Evidence retained | Review question |
