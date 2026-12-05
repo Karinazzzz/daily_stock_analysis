@@ -2,9 +2,11 @@
 
 [中文案例](docs/portfolio/README.zh-CN.md) · [Upstream analysis system](https://github.com/ZhuLinsen/daily_stock_analysis)
 
-## Engineering case study
+## Why did a proposal with three votes in favor receive a veto?
 
-When several models review the same proposal, a final decision alone hides both disagreement and the rule that settled the case. This portfolio documents a **separate downstream workflow** that consumes analysis reports and presents model votes, deterministic checks and the recorded disposition in a static review dashboard. The codebase below is a fork of ZhuLinsen's analysis system. The downstream implementation was inspected locally; the public artifact here is a dashboard excerpt.
+Three seats support a synthetic buy proposal and one is neutral. At **30% position weight the proposal passes. At 31% it is vetoed.** The vote score stays at 0.75. The concentration rule triggers only when the position exceeds 30%.
+
+**My contribution** is the downstream work of parsing review records, linking votes to checks and dispositions, and generating a static HTML review. Follow one record from `votes` through `rule.triggered` to `decision`. The public replay isolates this rule with synthetic inputs. ZhuLinsen and contributors maintain the upstream analysis system. [Python replay](docs/portfolio/demo/replay.py) · [HTML template](docs/portfolio/demo/page.html.in)
 
 ![Three synthetic review cases shown in the downstream dashboard](docs/portfolio/review-demo.png)
 
