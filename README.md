@@ -2,6 +2,8 @@
 
 [中文案例](docs/portfolio/README.zh-CN.md) · [Upstream analysis system](https://github.com/ZhuLinsen/daily_stock_analysis)
 
+> **At a glance** · A risk reviewer can identify who backed a proposal and which rule blocked it. An engineer can replay the decision from saved JSON without calling a model.
+
 ## Why did a proposal with three votes in favor receive a veto?
 
 Three seats support a synthetic buy proposal and one is neutral. At **30% position weight the proposal passes. At 31% it is vetoed.** The vote score stays at 0.75. The concentration rule triggers only when the position exceeds 30%.
@@ -18,6 +20,25 @@ From the repository root run `python3 docs/portfolio/demo/replay.py`, then open 
 
 ### Method
 
+**Formal specification of the replay.** Four equally weighted votes $(1,1,1,0)$ give a mean score $s=3/4$. Let $w$ be position weight in percentage points. At this fixed buy score the public replay implements the rule below. The wider dashboard also records cases held for observation.
+
+$$
+D(w \mid s=0.75)=\begin{cases}
+\mathrm{VETO} & w>30 \\
+\mathrm{SIGN} & w\leq30
+\end{cases}
+$$
+
+```mermaid
+flowchart LR
+    A[Synthetic proposal and fixed votes] --> B[Vote score 0.75]
+    B --> C{Weight above 30%?}
+    C -->|Yes| D[VETO]
+    C -->|No| E[SIGN]
+    D --> F[JSON record and offline HTML]
+    E --> F
+```
+
 | Stage | Evidence retained | Review question |
 | --- | --- | --- |
 | Model review | Individual votes and an aggregate score | Did the models agree, and which votes contributed? |
@@ -31,6 +52,9 @@ From the repository root run `python3 docs/portfolio/demo/replay.py`, then open 
 **Evidence boundary.** These examples document decision traceability. The synthetic display provides no estimate of trading returns, predictive accuracy or production cost savings. The original upstream documentation follows.
 
 ---
+
+<details>
+<summary><strong>Original upstream documentation · ZhuLinsen and contributors</strong></summary>
 
 <div align="center">
 
@@ -319,3 +343,5 @@ python main.py --webui-only
 本项目仅供学习和研究使用，不构成任何投资建议。股市有风险，投资需谨慎。作者不对使用本项目产生的任何损失负责。
 
 ---
+
+</details>
