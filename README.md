@@ -10,9 +10,55 @@ Three seats support a synthetic buy proposal and one is neutral. At **30% positi
 
 **My contribution** is the downstream work of parsing review records, linking votes to checks and dispositions, and generating a static HTML review. Follow one record from `votes` through `rule.triggered` to `decision`. The public replay isolates this rule with synthetic inputs. ZhuLinsen and contributors maintain the upstream analysis system. [Python replay](docs/portfolio/demo/replay.py) · [HTML template](docs/portfolio/demo/page.html.in)
 
+![The same proposal passes at 30% and is vetoed at 31%](docs/portfolio/rule-replay.png)
+
+<details>
+<summary>Inspect the 31% decision record</summary>
+
+```json
+{
+  "proposal_id": "CASE-01",
+  "fixture": "synthetic",
+  "votes": [
+    {
+      "seat": "A",
+      "vote": 1
+    },
+    {
+      "seat": "B",
+      "vote": 1
+    },
+    {
+      "seat": "C",
+      "vote": 1
+    },
+    {
+      "seat": "D",
+      "vote": 0
+    }
+  ],
+  "vote_score": 0.75,
+  "rule": {
+    "id": "concentration_limit",
+    "weight_pct": 31,
+    "operator": ">",
+    "limit_pct": 30,
+    "triggered": true
+  },
+  "decision": "VETO"
+}
+```
+
+</details>
+
+<details>
+<summary>View the separate three-case dashboard</summary>
+
 ![Three synthetic review cases shown in the downstream dashboard](docs/portfolio/review-demo.png)
 
 *Figure 1. An excerpt rendered from the downstream dashboard template using three synthetic cases. The two panels summarize votes from two groups of model seats. The bottom row counts one signed case, one held for observation and one veto. All counts illustrate the interface.*
+
+</details>
 
 ### Run a decision replay offline
 

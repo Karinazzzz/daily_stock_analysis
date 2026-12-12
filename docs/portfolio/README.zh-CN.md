@@ -10,9 +10,55 @@
 
 **我的工作**是解析下游复核记录，把投票、规则和裁决对应起来，并生成可离线查看的静态 HTML。读者可以沿着一条记录核对 `votes` → `rule.triggered` → `decision`。公开回放使用合成输入演示这一条规则。上游行情分析系统由 ZhuLinsen 等人维护。[Python 回放](demo/replay.py) · [HTML 模板](demo/page.html.in)
 
+![同一提案，持仓占比从 30% 升至 31% 后触发否决](rule-replay.png)
+
+<details>
+<summary>查看 31% 时的完整 JSON 记录</summary>
+
+```json
+{
+  "proposal_id": "CASE-01",
+  "fixture": "synthetic",
+  "votes": [
+    {
+      "seat": "A",
+      "vote": 1
+    },
+    {
+      "seat": "B",
+      "vote": 1
+    },
+    {
+      "seat": "C",
+      "vote": 1
+    },
+    {
+      "seat": "D",
+      "vote": 0
+    }
+  ],
+  "vote_score": 0.75,
+  "rule": {
+    "id": "concentration_limit",
+    "weight_pct": 31,
+    "operator": ">",
+    "limit_pct": 30,
+    "triggered": true
+  },
+  "decision": "VETO"
+}
+```
+
+</details>
+
+<details>
+<summary>另看三个合成提案的看板</summary>
+
 ![以三个虚构提案渲染的三角色复盘看板](review-demo.png)
 
 *图 1　使用下游看板原模板和三个虚构提案渲染。左右两栏分别汇总两组模型席位的意见；底部按提案统计通过、观察、否决，各一例。图中数字用于演示界面。*
+
+</details>
 
 ## 五分钟离线复盘
 
